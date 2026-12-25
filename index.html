@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0c1020">
+  <title>HitComet – Musik in Arbeit</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh; display: grid;
+      place-items: center; padding: 1.5rem; text-align: center;
+      color: #fffaf3; background: radial-gradient(ellipse at 50% 30%, #272348, #0c1020 70%);
+      font: 1.25rem/1.5 system-ui, sans-serif;
+    }
+    svg { width: min(21rem, 74vw); display: block; margin: auto }
+    h1 { margin: 0; font-size: clamp(2.6rem, 13vw, 7rem); line-height: 1.12; letter-spacing: -.065em }
+    span { color: #ffb47c }
+    p { margin: 1.4rem auto 0; color: #e0def2; text-wrap: balance }
+    p[lang] { font-size: 1.1rem; margin-top: .35rem; color: #c1bdda }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 320 146" aria-hidden="true">
+      <defs>
+        <linearGradient id="tail"><stop stop-color="#ab8dff" stop-opacity="0"/><stop offset="1" stop-color="#ffb47c"/></linearGradient>
+      </defs>
+      <path d="M5 108 Q167 134 251 44 Q146 118 5 108 M42 80 Q155 103 240 47 Q144 93 42 80 M63 136 Q190 133 257 51 Q178 123 63 136" fill="url(#tail)"/>
+      <path d="M257 7 Q256 42 294 44 Q259 46 257 81 Q253 46 220 44 Q254 42 257 7" fill="#ffdbad"/>
+      <circle cx="142" cy="50" r="2" fill="#d2c1ff"/><circle cx="280" cy="101" r="1.8" fill="#ffdbad"/>
+    </svg>
+    <h1>Hit<span>Comet</span></h1>
+    <p>Hier entsteht unsere neue Musikseite.</p>
+    <p lang="en">Our new music website is coming soon.</p>
+  </main>
+</body>
+</html>
