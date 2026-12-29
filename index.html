@@ -9,6 +9,11 @@
   <title>HitComet – Kreative Ideen für Musik und Fernsehen</title>
   <style>
     * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    .languages { position: absolute; top: 1rem; right: 1rem; display: flex; gap: .5rem }
+    .languages button { margin: 0; padding: .45rem .7rem; font-size: .9rem; background: transparent; color: #fffaf3; border: 1px solid #aba7d0 }
+    .languages button[aria-pressed="true"] { background: #ffb47c; color: #16122a }
+    body { padding-top: 5rem !important }
     body {
       margin: 0; min-height: 100vh; min-height: 100svh; display: grid;
       place-items: center; padding: 1.5rem; text-align: center;
@@ -52,6 +57,7 @@
   </style>
 </head>
 <body>
+  <nav aria-label="Sprache / Language" class="languages"><button type="button" id="de" lang="de" aria-pressed="true">DE · Deutsch</button><button type="button" id="en" lang="en" aria-pressed="false">EN · English</button></nav>
   <main>
     <svg viewBox="0 0 320 146" aria-hidden="true">
       <defs>
@@ -62,14 +68,16 @@
       <circle cx="142" cy="50" r="2" fill="#d2c1ff"/><circle cx="280" cy="101" r="1.8" fill="#ffdbad"/>
     </svg>
     <h1>Hit<span>Comet</span></h1>
-    <p class="notice">Hier entsteht der neue Webauftritt von HitComet.</p>
+    <section id="de-content" lang="de">    <p class="notice">Hier entsteht der neue Webauftritt von HitComet.</p>
     <p><strong>Kreative Ideen für Musik und Fernsehen.</strong></p>
     <p><strong>Musik:</strong> Individuelle Songs mit Charakter – abgestimmt auf Stimme, Stil und Persönlichkeit.</p>
     <p><strong>Fernsehen:</strong> Eigenständige Formatideen und innovative Konzepte für die Fernsehwelt.</p>
-    <p class="notice" lang="en">Our new website is coming soon.</p>
+</section>
+    <section id="en-content" lang="en" hidden>    <p class="notice" lang="en">Our new website is coming soon.</p>
     <p lang="en"><strong>Creative ideas for music and television.</strong></p>
     <p lang="en"><strong>Music:</strong> Individual songs with character – tailored to voice, style and personality.</p>
     <p lang="en"><strong>Television:</strong> Original format ideas and innovative concepts for television.</p>
+</section>
     <details id="kontakt">
       <summary>Fragen zu HitComet? Schreib uns.</summary>
       <form method="post" action="https://www.alpenexpress.at/hitcomet.php" accept-charset="UTF-8">
@@ -83,6 +91,34 @@
         <button type="submit">Bestätigungslink anfordern</button>
       </form>
     </details>
+    <details id="contact" lang="en" hidden>
+      <summary>Questions about HitComet? Contact us.</summary>
+      <form method="post" action="https://www.alpenexpress.at/hitcomet.php" accept-charset="UTF-8">
+        <p>Please complete all four fields. We will email you a link. HitComet receives your message only after you confirm your request.</p>
+        <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+        <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        <label>Subject<input name="subject" required maxlength="160"></label>
+        <label>Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+        <div hidden><label>Leave blank<input name="website" autocomplete="off" tabindex="-1"></label></div>
+        <p>Messages are sent through our server at alpenexpress.at. The confirmation link is valid for one hour. Your information is used to process your request. <a href="https://www.alpenexpress.at/datenschutz/">Privacy policy</a></p>
+        <button type="submit">Request confirmation link</button>
+      </form>
+    </details>
   </main>
+<script>
+function language(l) {
+ const english=l==='en';
+ document.documentElement.lang=l;
+ document.getElementById('de-content').hidden=english;
+ document.getElementById('en-content').hidden=!english;
+ document.getElementById('kontakt').hidden=english;
+ document.getElementById('contact').hidden=!english;
+ document.getElementById('de').setAttribute('aria-pressed',String(!english));
+ document.getElementById('en').setAttribute('aria-pressed',String(english));
+ document.title=english?'HitComet – Creative ideas for music and television':'HitComet – Kreative Ideen für Musik und Fernsehen';
+}
+document.getElementById('de').addEventListener('click',()=>language('de'));
+document.getElementById('en').addEventListener('click',()=>language('en'));
+</script>
 </body>
 </html>
