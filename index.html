@@ -19,6 +19,13 @@
     span { color: #ffb47c }
     p { max-width: 46ch; margin: 1.4rem auto 0; color: #e0def2; text-wrap: balance }
     p[lang] { font-size: 1.1rem; margin-top: .85rem; color: #c1bdda }
+    .contact {
+      display: inline-block; max-width: 100%; margin-top: 1.25rem;
+      padding: .5rem .25rem; color: #ffb47c; font-weight: 600;
+      overflow-wrap: anywhere; text-underline-offset: .22em;
+    }
+    .contact:hover { color: #fffaf3 }
+    .contact:focus-visible { outline: 3px solid #ffdbad; outline-offset: 4px }
   </style>
 </head>
 <body>
@@ -34,6 +41,7 @@
     <h1>Hit<span>Comet</span></h1>
     <p>Songs, Kompositionen und Arrangements für Künstler, die etwas Eigenes suchen.</p>
     <p lang="en">Songs, compositions and arrangements for artists looking for something uniquely their own.</p>
+    <a class="contact" href="mailto:info@hitcomet.com">info@hitcomet.com</a>
   </main>
 </body>
 </html>
