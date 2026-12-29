@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
+  <meta name="description" content="HitComet entwickelt Songs, Kompositionen und Arrangements für Künstler, die etwas Eigenes suchen. Schreib uns über das Kontaktformular.">
+  <link rel="canonical" href="https://hitcomet.com/">
   <meta name="theme-color" content="#0c1020">
   <title>HitComet – Songs, Kompositionen und Arrangements</title>
   <style>
@@ -19,13 +20,35 @@
     span { color: #ffb47c }
     p { max-width: 46ch; margin: 1.4rem auto 0; color: #e0def2; text-wrap: balance }
     p[lang] { font-size: 1.1rem; margin-top: .85rem; color: #c1bdda }
-    .contact {
-      display: inline-block; max-width: 100%; margin-top: 1.25rem;
-      padding: .5rem .25rem; color: #ffb47c; font-weight: 600;
-      overflow-wrap: anywhere; text-underline-offset: .22em;
+    main { min-width: 0; width: min(100%, 38rem) }
+    .notice { margin-top: 1.15rem; color: #ffdbad; font-weight: 600 }
+    .notice + p, p[lang] + p[lang] { margin-top: .35rem }
+    p[lang].notice { color: #ffdbad; margin-top: 1.1rem }
+    details { margin: 1.7rem auto 0; max-width: 31rem }
+    summary, button {
+      font: inherit; font-weight: 700; cursor: pointer; list-style: none;
+      color: #16122a; background: #ffb47c; border: 0; border-radius: 2rem;
+      padding: .8rem 1.45rem; width: fit-content; max-width: 100%; margin: auto;
     }
-    .contact:hover { color: #fffaf3 }
-    .contact:focus-visible { outline: 3px solid #ffdbad; outline-offset: 4px }
+    summary::-webkit-details-marker { display: none }
+    summary::after { content: "＋" / ""; margin-left: .55rem }
+    details[open] summary::after { content: "−" / "" }
+    summary:hover, button:hover { background: #ffdbad }
+    :focus-visible { outline: 3px solid #ffdbad; outline-offset: 4px }
+    form { text-align: left; margin: 1.4rem auto; font-size: 1.1rem }
+    form p { color: #e0def2; text-wrap: initial; margin: 1rem 0 }
+    label { display: block; margin: .95rem 0; font-weight: 600 }
+    input, textarea {
+      display: block; width: 100%; font: inherit; font-weight: 400; padding: .7rem;
+      border: 1px solid #aba7d0; border-radius: .55rem; margin-top: .3rem;
+      color: #fffaf3; background: #11142a; resize: vertical
+    }
+    a { color: #ffdbad; text-underline-offset: .2em }
+    button { display: block; margin-top: 1.25rem }
+    @media (max-width: 32rem) {
+      body { padding: 1.1rem; font-size: 1.12rem }
+      summary, button { padding: .8rem 1rem }
+    }
   </style>
 </head>
 <body>
@@ -39,9 +62,23 @@
       <circle cx="142" cy="50" r="2" fill="#d2c1ff"/><circle cx="280" cy="101" r="1.8" fill="#ffdbad"/>
     </svg>
     <h1>Hit<span>Comet</span></h1>
+    <p class="notice">Hier entsteht der neue Webauftritt von HitComet.</p>
     <p>Songs, Kompositionen und Arrangements für Künstler, die etwas Eigenes suchen.</p>
+    <p class="notice" lang="en">Our new website is coming soon.</p>
     <p lang="en">Songs, compositions and arrangements for artists looking for something uniquely their own.</p>
-    <a class="contact" href="mailto:info@hitcomet.com">info@hitcomet.com</a>
+    <details id="kontakt">
+      <summary>Fragen an HitComet?</summary>
+      <form method="post" action="https://www.alpenexpress.at/hitcomet.php" accept-charset="UTF-8">
+        <p>Bitte fülle alle vier Felder aus. Wir schicken dir einen Link per E-Mail. Erst wenn du deine Anfrage dort bestätigst, erhält HitComet deine Nachricht.</p>
+        <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+        <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        <label>Betreff<input name="subject" required maxlength="160"></label>
+        <label>Nachricht<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+        <div hidden><label>Leer lassen<input name="website" autocomplete="off" tabindex="-1"></label></div>
+        <p>Der Versand läuft über unseren Server bei alpenexpress.at. Der Bestätigungslink gilt eine Stunde. Deine Angaben verwenden wir zur Bearbeitung deiner Anfrage. <a href="https://www.alpenexpress.at/datenschutz/">Datenschutz</a></p>
+        <button type="submit">Bestätigungslink anfordern</button>
+      </form>
+    </details>
   </main>
 </body>
 </html>
