@@ -29,6 +29,7 @@
       color: #16122a; background: #ffb47c; border: 0; border-radius: 2rem;
       padding: .8rem 1.45rem; width: fit-content; max-width: 100%; margin: auto;
     }
+    summary { text-wrap: balance }
     summary::-webkit-details-marker { display: none }
     summary::after { content: "＋" / ""; margin-left: .55rem }
     details[open] summary::after { content: "−" / "" }
@@ -66,7 +67,7 @@
     <p class="notice" lang="en">Our new website is coming soon.</p>
     <p lang="en">We write songs that suit you, your voice and your personality.</p>
     <details id="kontakt">
-      <summary>Fragen an HitComet?</summary>
+      <summary>Fragen zu HitComet? Schreib uns.</summary>
       <form method="post" action="https://www.alpenexpress.at/hitcomet.php" accept-charset="UTF-8">
         <p>Bitte fülle alle vier Felder aus. Wir schicken dir einen Link per E-Mail. Erst wenn du deine Anfrage dort bestätigst, erhält HitComet deine Nachricht.</p>
         <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
